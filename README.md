@@ -3,9 +3,11 @@
 ## Coins leaderboard
 
 `ServerScriptService/Script.lua` creates a `leaderstats` folder with a `Coins`
-IntValue for each player. Coins start at 0 for new players and are saved in the
-`PlayerCoins_v1` DataStore every two minutes, when a player leaves, and when
-the server shuts down. If the data cannot be loaded, the player is asked to
+IntValue for each player after their data loads. The separate
+`ServerScriptService/CoinsDataStore.lua` script handles loading and saving.
+Coins start at 0 for new players and are saved in the `PlayerCoins_v1`
+DataStore every two minutes, when a player leaves, and when the server shuts
+down. Keep both scripts in ServerScriptService. If the data cannot be loaded, the player is asked to
 rejoin instead of risking an overwrite with 0.
 
 Award coins from a **server** script, for example:
