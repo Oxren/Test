@@ -1,1 +1,22 @@
 # Test
+
+## Coins leaderboard
+
+`ServerScriptService/Script.lua` creates a `leaderstats` folder with a `Coins`
+IntValue for each player. Coins start at 0 for new players and are saved in the
+`PlayerCoins_v1` DataStore every two minutes, when a player leaves, and when
+the server shuts down. If the data cannot be loaded, the player is asked to
+rejoin instead of risking an overwrite with 0.
+
+Award coins from a **server** script, for example:
+
+```lua
+local leaderstats = player:WaitForChild("leaderstats")
+local coins = leaderstats:WaitForChild("Coins")
+coins.Value += 10
+```
+
+Publish the experience before testing DataStores. In Studio, enable **Game
+Settings > Security > Enable Studio Access to API Services** to test saving;
+Studio can access the same DataStore as the live experience, so use a separate
+test experience if needed. Coins should only be changed by trusted server code.
