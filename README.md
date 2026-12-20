@@ -22,3 +22,12 @@ Publish the experience before testing DataStores. In Studio, enable **Game
 Settings > Security > Enable Studio Access to API Services** to test saving;
 Studio can access the same DataStore as the live experience, so use a separate
 test experience if needed. Coins should only be changed by trusted server code.
+
+## Driveable car
+
+`ServerScriptService/Car.lua` creates one drivable car when the server starts.
+It spawns beside a SpawnLocation (or near the origin if there isn't one). In
+Play mode, sit in the driver's seat and use the normal vehicle controls:
+W/S to accelerate and reverse, A/D to steer. Mobile and gamepad users can use
+Roblox's vehicle controls. Keep the script in ServerScriptService and make sure
+the spawn area has a flat floor and enough room for the car.
