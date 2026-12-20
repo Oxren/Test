@@ -31,3 +31,11 @@ Play mode, sit in the driver's seat and use the normal vehicle controls:
 W/S to accelerate and reverse, A/D to steer. Mobile and gamepad users can use
 Roblox's vehicle controls. Keep the script in ServerScriptService and make sure
 the spawn area has a flat floor and enough room for the car.
+
+## Grow taller
+
+`ServerScriptService/GrowTaller.lua` makes each player's character grow taller
+once per second. It increases `BodyHeightScale` by 0.05 each time; change
+`GROWTH_PER_SECOND` in the script to adjust the rate. Growth starts over when
+the player respawns. This requires R15 avatars with automatic scaling enabled;
+standard R6 avatars do not have the scale value.
